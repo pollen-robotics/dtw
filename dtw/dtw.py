@@ -51,7 +51,7 @@ def dtw(x, y, dist, warp=1, w=inf, s=1.0):
     elif len(y) == 1:
         path = range(len(x)), zeros(len(x))
     else:
-        path = _traceback(D0)
+        path = _traceback(D0, s)
     return D1[-1, -1], C, D1, path
 
 
@@ -97,11 +97,11 @@ def accelerated_dtw(x, y, dist, warp=1):
     return D1[-1, -1], C, D1, path
 
 
-def _traceback(D):
+def _traceback(D, s=1.0):
     i, j = array(D.shape) - 2
     p, q = [i], [j]
     while (i > 0) or (j > 0):
-        tb = argmin((D[i, j], D[i, j + 1], D[i + 1, j]))
+        tb = argmin((D[i, j], D[i, j + 1] * s, D[i + 1, j] * s))
         if tb == 0:
             i -= 1
             j -= 1
